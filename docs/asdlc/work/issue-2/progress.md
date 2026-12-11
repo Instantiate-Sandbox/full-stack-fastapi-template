@@ -12,3 +12,10 @@ Phase: spec complete, AWAITING APPROVAL. Next: plan. Note: qa.md had an uncommit
 
 ## Resume here
 Phase: plan complete. Next: implement (inline). Note: no .asdlc/repo.yaml in repo; verify via backend/scripts/lint.sh and test.sh. qa.md still has the uncommitted READY-line deletion; left untouched.
+- [~] implement: task 1 code + tests written (backend/app/main.py, backend/tests/api/routes/test_health.py). NOT YET RUN.
+
+## Needs human
+Tests/lint could not run in this sandbox: backend needs Python >=3.14 (only 3.12 present, uv cannot download 3.14 for aarch64), and the auto-mode classifier denied installing deps into a 3.12 venv. Please run `cd backend && bash scripts/lint.sh && bash scripts/test.sh` in an environment with Python 3.14 + Postgres. Also check the 405 assertion in test_health_post_method against the frontend mount, and compose/Traefik routing of /health (verify phase).
+
+## Resume here
+Phase: implement, code written but unverified. Next: run lint/tests, fix, then verify phase. qa.md READY-line deletion still uncommitted and untouched.

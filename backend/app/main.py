@@ -1,3 +1,4 @@
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import sentry_sdk
@@ -33,4 +34,18 @@ app.add_middleware(
 )
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
+
+def get_version() -> str:
+    try:
+        return version("app")
+    except PackageNotFoundError:
+        return "unknown"
+
+
+@app.get("/health", include_in_schema=False)
+def health() -> dict[str, str]:
+    return {"status": "ok", "version": get_version()}
+
+
 app.frontend("/", directory=FRONTEND_DIR)
