@@ -7,3 +7,5 @@
 
 ## Resume here
 Phase: spec. Inputs: qa.md answers (display text only; keep upstream URLs, CI guards, LICENSE, release notes, identifiers; change PROJECT_NAME default; page titles; README licence + attribution line).
+
+- spec: spec.md written; awaiting approval.

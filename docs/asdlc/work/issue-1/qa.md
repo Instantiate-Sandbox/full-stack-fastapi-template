@@ -30,5 +30,3 @@ Q1.4: Yes → "Instantiate Template - Development" etc., and "Login - Instantiat
 Q1.5: Leave unchanged (historical). (proposed default accepted)
 Q1.6: Do not rename identifiers; only display text. Env default PROJECT_NAME becomes "Instantiate Template" in .env, deployment docs and backend config default; leave STACK_NAME etc. (proposed default accepted)
 Q1.7: Yes; verify no hardcoded names remain in email templates and tests still pass. (proposed default accepted)
-
-READY
