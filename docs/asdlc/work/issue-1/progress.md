@@ -22,3 +22,8 @@ Phase: implement. Inputs: plan.md, spec.md.
 Phase: verify. Run repo verify commands; write verify.md.
 
 - review: self-reviewed diff vs spec (text-only, matches scope/non-goals); merged origin/master (onboarding files restored), guard passes. PR opened. Skipped suites (build/pytest/Playwright) rely on CI.
+
+- release: not merged. Autonomy `observe` is below `merge`. PR #5 (https://github.com/Instantiate-Sandbox/full-stack-fastapi-template/pull/5) is OPEN, no review decision, no check runs reported, coverage artifact not verified.
+
+## Needs human
+- Review and merge PR #5 (squash). Confirm CI is green and coverage meets `coverage.min`. Frontend build, backend pytest and Playwright were skipped locally and rely on CI.
