@@ -1,6 +1,6 @@
 ---
 id: REQ-2
-status: draft
+status: ready
 issue: 2
 ---
 # Health endpoint returning app version
