@@ -22,3 +22,6 @@ Phase: implement, code written but unverified. Next: run lint/tests, fix, then v
 
 ## Resume here
 Phase: implement, re-checked this session. Environment unchanged (no Python 3.14, no Postgres), so lint/tests still cannot run. Only a syntax parse of main.py and test_health.py passed. Task 1 stays [~] until a 3.14 + Postgres environment runs `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. See "Needs human" above. Next: run them there, fix any failures, then the verify phase.
+
+## Resume here
+Phase: implement, blocked (third check). Still no Python 3.14, Postgres or docker; only uv + Python 3.12. I did not retry the denied dependency install. Task 1 stays [~]. Needs a 3.14 + Postgres environment to run `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. qa.md READY-line deletion still uncommitted and untouched.
