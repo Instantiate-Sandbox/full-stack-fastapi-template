@@ -21,3 +21,14 @@ Q1.6 [nice-to-know] Code identifiers/slugs (package names `app`, docker/compose 
 
 Q1.7 [nice-to-know] Are the generated frontend client/OpenAPI title and email templates (which use PROJECT_NAME) fine to change only via PROJECT_NAME?
   Proposed default: Yes; verify no hardcoded names remain in email templates and tests still pass.
+
+## Answers
+Q1.1: Leave all links to github.com/fastapi/... unchanged (they point to real upstream resources); only change link text. (proposed default accepted)
+Q1.2: Yes, untouched — they're logic, not text, and changing risks altering CI/deploy behaviour. (proposed default accepted)
+Q1.3: Keep LICENSE file untouched (original copyright must stay); change the README sentence to "Instantiate Template is licensed under…" and add a line "Based on Full Stack FastAPI Template by Sebastián Ramírez". (proposed default accepted)
+Q1.4: Yes → "Instantiate Template - Development" etc., and "Login - Instantiate Template" etc. (proposed default accepted)
+Q1.5: Leave unchanged (historical). (proposed default accepted)
+Q1.6: Do not rename identifiers; only display text. Env default PROJECT_NAME becomes "Instantiate Template" in .env, deployment docs and backend config default; leave STACK_NAME etc. (proposed default accepted)
+Q1.7: Yes; verify no hardcoded names remain in email templates and tests still pass. (proposed default accepted)
+
+READY

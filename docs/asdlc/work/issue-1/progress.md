@@ -3,5 +3,7 @@
 ## Done
 - intake: issue rewritten, labelled asdlc:chore + asdlc:clarify
 
+- clarify: round 1 answered (all defaults accepted); qa.md marked READY
+
 ## Resume here
-Phase: clarify. Open questions to batch: scope of "everywhere" (code identifiers, package names, URLs, LICENSE/attribution, release notes, docker/compose names), exact casing/variants (e.g. "instantiate-template" for slugs).
+Phase: spec. Inputs: qa.md answers (display text only; keep upstream URLs, CI guards, LICENSE, release notes, identifiers; change PROJECT_NAME default; page titles; README licence + attribution line).
