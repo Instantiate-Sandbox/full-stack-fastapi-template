@@ -1,4 +1,4 @@
-# FastAPI Project - Development
+# Instantiate Template - Development
 
 ## Local Development
 
