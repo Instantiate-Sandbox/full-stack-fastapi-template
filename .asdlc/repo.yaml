@@ -1,0 +1,32 @@
+# Contract between this repo and the ASDLC harness. Agents run THESE commands.
+# Onboarding sandbox had no Python 3.14 (.python-version), bun or docker, so NONE of the
+# commands below could be executed during onboarding. They mirror .github/workflows and
+# backend/scripts/*.sh and must be proven by CI on this PR. Coverage floor is therefore 0.
+version: 1
+app: sandbox-template
+role: [home]
+stack: [python, react]
+home_repo: Instantiate-Sandbox/full-stack-fastapi-template
+default_branch: master
+commands:
+  install:   "uv sync && bun install"
+  lint:      "cd backend && uv run ruff check app && uv run ruff format app --check"
+  typecheck: "cd backend && uv run mypy app && uv run ty check app"
+  # test/coverage need Postgres + mailpit: docker compose up -d --wait db mailpit; uv run bash scripts/prestart.sh (in backend/)
+  test:      "cd backend && uv run bash scripts/tests-start.sh"
+  coverage:  "cd backend && uv run bash scripts/tests-start.sh && uv run coverage json -o ../coverage.json && jq '.totals.percent_covered' ../coverage.json"
+  e2e:       "bun run --filter frontend test"   # Playwright, needs the full compose stack
+  build:     "cd frontend && bun run build"
+coverage:
+  min: 0                 # not measured at onboarding; raise to floor(current) once CI reports it (CI gate is 90)
+  ratchet: true
+protected_paths:
+  - ".github/workflows/**"
+  - "backend/app/alembic/versions/*.py"   # existing migrations are immutable
+network_allow:
+  []
+health:
+  staging: null
+  production: null
+release:
+  type: release-please
