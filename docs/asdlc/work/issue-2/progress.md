@@ -8,3 +8,7 @@ Phase: clarify complete (READY). Next: spec. Decisions: root /health, version vi
 
 ## Resume here
 Phase: spec complete, AWAITING APPROVAL. Next: plan. Note: qa.md had an uncommitted deletion of the trailing READY line; left untouched.
+- [x] plan: plan.md written (1 task: tests + /health route in backend/app/main.py)
+
+## Resume here
+Phase: plan complete. Next: implement (inline). Note: no .asdlc/repo.yaml in repo; verify via backend/scripts/lint.sh and test.sh. qa.md still has the uncommitted READY-line deletion; left untouched.
