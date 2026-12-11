@@ -1,4 +1,4 @@
-# FastAPI Project - Backend
+# Instantiate Template - Backend
 
 ## Requirements
 
