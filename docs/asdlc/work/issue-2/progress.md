@@ -25,3 +25,6 @@ Phase: implement, re-checked this session. Environment unchanged (no Python 3.14
 
 ## Resume here
 Phase: implement, blocked (third check). Still no Python 3.14, Postgres or docker; only uv + Python 3.12. I did not retry the denied dependency install. Task 1 stays [~]. Needs a 3.14 + Postgres environment to run `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. qa.md READY-line deletion still uncommitted and untouched.
+
+## Resume here
+Phase: implement, blocked (fourth check). Environment unchanged: no Python 3.14, Postgres or docker. Task 1 stays [~]. Needs a 3.14 + Postgres environment to run `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. See "Needs human". qa.md READY-line deletion left untouched.
