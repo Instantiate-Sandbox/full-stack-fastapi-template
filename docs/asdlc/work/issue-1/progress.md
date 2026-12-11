@@ -14,3 +14,9 @@ Phase: spec. Inputs: qa.md answers (display text only; keep upstream URLs, CI gu
 
 ## Resume here
 Phase: implement. Inputs: plan.md, spec.md.
+
+- implement: Tasks 1–4 done. scripts/check-branding.sh passes (RED before edits, GREEN after). No old-name hits in email templates, generated client or frontend/tests. LICENSE, release-notes, .github, URLs untouched.
+- Not run: frontend `npm run build`/lint (node_modules missing, `npm ci` unavailable → tsc not found); backend pytest and Playwright need services. Record as skipped in verify.
+
+## Resume here
+Phase: verify. Run repo verify commands; write verify.md.
