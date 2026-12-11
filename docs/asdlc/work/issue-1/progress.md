@@ -20,3 +20,5 @@ Phase: implement. Inputs: plan.md, spec.md.
 
 ## Resume here
 Phase: verify. Run repo verify commands; write verify.md.
+
+- review: self-reviewed diff vs spec (text-only, matches scope/non-goals); merged origin/master (onboarding files restored), guard passes. PR opened. Skipped suites (build/pytest/Playwright) rely on CI.
