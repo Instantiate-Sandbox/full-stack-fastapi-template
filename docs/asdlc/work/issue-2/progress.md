@@ -28,3 +28,6 @@ Phase: implement, blocked (third check). Still no Python 3.14, Postgres or docke
 
 ## Resume here
 Phase: implement, blocked (fourth check). Environment unchanged: no Python 3.14, Postgres or docker. Task 1 stays [~]. Needs a 3.14 + Postgres environment to run `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. See "Needs human". qa.md READY-line deletion left untouched.
+
+## Resume here
+Phase: implement, blocked (fifth check). Still no Python 3.14, Postgres or docker. Task 1 stays [~]. Needs a 3.14 + Postgres environment to run `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. See "Needs human". qa.md READY-line deletion left untouched.
