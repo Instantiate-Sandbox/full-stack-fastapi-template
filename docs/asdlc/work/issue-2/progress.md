@@ -19,3 +19,6 @@ Tests/lint could not run in this sandbox: backend needs Python >=3.14 (only 3.12
 
 ## Resume here
 Phase: implement, code written but unverified. Next: run lint/tests, fix, then verify phase. qa.md READY-line deletion still uncommitted and untouched.
+
+## Resume here
+Phase: implement, re-checked this session. Environment unchanged (no Python 3.14, no Postgres), so lint/tests still cannot run. Only a syntax parse of main.py and test_health.py passed. Task 1 stays [~] until a 3.14 + Postgres environment runs `cd backend && bash scripts/lint.sh && bash scripts/test.sh`. See "Needs human" above. Next: run them there, fix any failures, then the verify phase.
