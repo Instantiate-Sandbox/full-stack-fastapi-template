@@ -8,13 +8,14 @@ role: [home]
 stack: [python, react]
 home_repo: Instantiate-Sandbox/full-stack-fastapi-template
 default_branch: master
+services: [postgres]
 commands:
   install:   "uv sync && bun install"
   lint:      "cd backend && uv run ruff check app && uv run ruff format app --check"
   typecheck: "cd backend && uv run mypy app && uv run ty check app"
-  # test/coverage need Postgres + mailpit: docker compose up -d --wait db mailpit; uv run bash scripts/prestart.sh (in backend/)
-  test:      "cd backend && uv run bash scripts/tests-start.sh"
-  coverage:  "cd backend && uv run bash scripts/tests-start.sh && uv run coverage json -o ../coverage.json && jq '.totals.percent_covered' ../coverage.json"
+  # test/coverage need Postgres + mailpit (CI: docker compose up -d --wait db mailpit); prestart.sh applies the migrations first
+  test:      "cd backend && uv run bash scripts/prestart.sh && uv run bash scripts/tests-start.sh"
+  coverage:  "cd backend && uv run bash scripts/prestart.sh && uv run bash scripts/tests-start.sh && uv run coverage json -o ../coverage.json && jq '.totals.percent_covered' ../coverage.json"
   e2e:       "bun run --filter frontend test"   # Playwright, needs the full compose stack
   build:     "cd frontend && bun run build"
 coverage:
