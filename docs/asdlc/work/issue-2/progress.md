@@ -34,3 +34,8 @@ Phase: implement, blocked (fifth check). Still no Python 3.14, Postgres or docke
 
 ## Resume here
 Phase: implement, partially verified (sixth check). Python 3.14 now available. Found and fixed a real bug: untagged /health broke custom_generate_unique_id (IndexError); fixed with operation_id="health" in backend/app/main.py. lint.sh passes (mypy, ty, ruff). A direct TestClient check confirmed: GET /health -> 200 {status:ok,version:0.1.0}; POST -> 405; absent from openapi; /api/v1/health -> 404. The pytest suite itself NOT run: conftest needs Postgres (not available) and backend/app/frontend must exist (I made a gitignored stub). Needs human: run `cd backend && bash scripts/test.sh` with Postgres. Task 1 stays [~].
+
+- [x] implement: task 1 done. With Postgres + `alembic upgrade head`, `bash scripts/test.sh` = 65 passed; lint.sh passed earlier. (Needed gitignored stub backend/app/frontend/index.html.) Needs human section above is resolved.
+
+## Resume here
+Phase: implement complete. Next: verify (also check compose/Traefik routing of /health). qa.md READY-line deletion left untouched.
