@@ -17,3 +17,14 @@ Q1.6 [nice-to-know] Are visual regression screenshots required, or only function
   Proposed default: Functional tests only, plus an automated axe contrast check if @axe-core/playwright is acceptable as a new dev dependency.
 Q1.7 [nice-to-know] Is adding a dev dependency (@axe-core/playwright) acceptable?
   Proposed default: Yes.
+
+## Answers
+Q1.1: Yes. Fix gaps only: no-flash on load, hardcoded colours, AA contrast audit, Playwright coverage. (proposed default accepted)
+Q1.2: Browser-only (localStorage). Issue says frontend only, no backend change. (proposed default accepted)
+Q1.3: All routes: login, signup, recover/reset password, items, admin, user settings, sidebar, error/not-found pages. (proposed default accepted)
+Q1.4: Keep the current placement; no UI redesign. (proposed default accepted)
+Q1.5: Yes. (proposed default accepted)
+Q1.6: Functional tests only, plus an automated axe contrast check if @axe-core/playwright is acceptable as a new dev dependency. (proposed default accepted)
+Q1.7: Yes. (proposed default accepted)
+
+READY

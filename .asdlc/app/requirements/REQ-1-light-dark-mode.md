@@ -1,7 +1,7 @@
 ---
 id: REQ-1
 title: Light/dark mode
-status: draft
+status: ready
 issue: 6
 repos: [Instantiate-Sandbox/full-stack-fastapi-template]
 ---
