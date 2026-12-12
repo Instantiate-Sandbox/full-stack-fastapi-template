@@ -49,3 +49,10 @@ Phase: verify complete. Next: review (open PR). qa.md READY-line deletion left u
 
 ## Resume here
 Phase: review complete. Next: release. qa.md READY-line deletion left untouched.
+
+## Needs human
+- Release blocked by autonomy: brief is `observe`, merging needs `merge` or higher. PR #7 (https://github.com/Instantiate-Sandbox/full-stack-fastapi-template/pull/7) is open, mergeable, no review decision, and no CI checks are reported on the branch (so no `asdlc-coverage` artifact to check).
+- A person can review and run `gh pr merge 7 --squash --delete-branch`, or re-run release with autonomy `merge`/`release`.
+
+## Resume here
+Phase: release, waiting on a human to merge PR #7. qa.md READY-line deletion left untouched.
