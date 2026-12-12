@@ -39,3 +39,8 @@ Phase: implement, partially verified (sixth check). Python 3.14 now available. F
 
 ## Resume here
 Phase: implement complete. Next: verify (also check compose/Traefik routing of /health). qa.md READY-line deletion left untouched.
+
+- [x] verify: lint.sh exit 0, test.sh 65 passed, health tests 7 passed; Traefik routes by Host only so /health reaches backend. See verify.md.
+
+## Resume here
+Phase: verify complete. Next: review (open PR). qa.md READY-line deletion left untouched.
