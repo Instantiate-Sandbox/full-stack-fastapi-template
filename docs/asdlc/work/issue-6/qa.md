@@ -26,5 +26,3 @@ Q1.4: Keep the current placement; no UI redesign. (proposed default accepted)
 Q1.5: Yes. (proposed default accepted)
 Q1.6: Functional tests only, plus an automated axe contrast check if @axe-core/playwright is acceptable as a new dev dependency. (proposed default accepted)
 Q1.7: Yes. (proposed default accepted)
-
-READY
