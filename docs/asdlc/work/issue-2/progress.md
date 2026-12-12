@@ -56,3 +56,6 @@ Phase: review complete. Next: release. qa.md READY-line deletion left untouched.
 
 ## Resume here
 Phase: release, waiting on a human to merge PR #7. qa.md READY-line deletion left untouched.
+
+## Resume here
+Phase: release, rechecked: PR #7 still OPEN, no review decision, no checks. Autonomy `observe` forbids merging. Waiting on a human to run `gh pr merge 7 --squash --delete-branch` or re-run with `merge` autonomy. qa.md READY-line deletion left untouched.
