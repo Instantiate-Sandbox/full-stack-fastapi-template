@@ -24,3 +24,5 @@ Phase: clarify. Key question: a ThemeProvider + Appearance switcher already exis
 
 ## Needs human
 - Reset-password e2e (2 tests) need mailpit; CI-verified only. Note the default theme changed from dark to system for new visitors (matches spec/Q1.5 intent).
+
+- verify: lint, build pass; Playwright 95 pass, 2 fail (reset-password, need mailpit; unrelated). Details in verify.md.
