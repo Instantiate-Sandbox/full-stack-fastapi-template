@@ -43,7 +43,7 @@ def get_version() -> str:
         return "unknown"
 
 
-@app.get("/health", include_in_schema=False)
+@app.get("/health", include_in_schema=False, operation_id="health")
 def health() -> dict[str, str]:
     return {"status": "ok", "version": get_version()}
 
