@@ -19,5 +19,8 @@ Phase: implement. Prior: plan. Scope: gaps only (no-flash inline script, hardcod
 ## Resume here (obsolete)
 Phase: clarify. Key question: a ThemeProvider + Appearance switcher already exist in the frontend. Ask what is missing (unthemed components, contrast, flash on load, server-side persistence per user, placement of the toggle).
 
+- implement (run 2): stack ran locally (backend + vite on run DB, Playwright Chromium). Task 4: axe found only primary-button contrast (3.6:1 light, 2.9:1 dark); fixed in index.css (light `--primary` L0.5; dark `--primary-foreground` dark; light `--ring` L0.6, about 3.5:1 on white; dark ring about 4.1:1 on background). Task 5: lint and build pass; theme.spec.ts 36/36 pass; full suite 94 pass, 3 fail (2 reset-password tests need mailpit, not available here; unrelated).
+- Deviation: `main.tsx` had `defaultTheme="dark"`, contradicting spec (default `system`) and the new inline script (flash). Changed to `system` (AC3). Existing user-settings test assumed dark default; made it explicit. Test fixes: AC1 aborts main.tsx, AC4b throws only for the theme key (other app code reads storage), `choose` waits for menu close.
+
 ## Needs human
-- Playwright browsers are not installed here and there is no docker/backend stack, so AC1-AC8, AC10, AC11 specs have never been run (only AC9 ran, passing). Task 4 (AA contrast token fixes in src/index.css, ring 3:1 check) needs an axe scan and is NOT done. Run `bunx playwright install chromium`, start the stack, run `bunx playwright test theme.spec.ts`, then do Task 4 and Task 5 step 2.
+- Reset-password e2e (2 tests) need mailpit; CI-verified only. Note the default theme changed from dark to system for new visitors (matches spec/Q1.5 intent).

@@ -22,6 +22,7 @@ const setStored = (page: Page, value: string) =>
 const choose = async (page: Page, mode: string) => {
   await page.getByTestId("theme-button").first().click()
   await page.getByTestId(mode).click()
+  await expect(page.getByTestId(mode)).toBeHidden()
 }
 
 test.describe("signed out", () => {
@@ -30,9 +31,7 @@ test.describe("signed out", () => {
   test("AC1 stored dark beats OS light before hydration", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" })
     await setStored(page, "dark")
-    await page.route("**/src/main.tsx*", () => {
-      /* stall the app bundle: only the inline script can set the class */
-    })
+    await page.route("**/src/main.tsx*", (route) => route.abort()) // only the inline script can set the class
     await page.goto("/login", { waitUntil: "domcontentloaded" })
     expect(await htmlClass(page)).toContain("dark")
   })
@@ -81,8 +80,10 @@ test.describe("signed out", () => {
     const errors: Error[] = []
     page.on("pageerror", (e) => errors.push(e))
     await page.addInitScript(() => {
-      Storage.prototype.getItem = () => {
-        throw new Error("denied")
+      const orig = Storage.prototype.getItem
+      Storage.prototype.getItem = function (k: string) {
+        if (k === "vite-ui-theme") throw new Error("denied")
+        return orig.call(this, k)
       }
     })
     await page.goto("/login")
