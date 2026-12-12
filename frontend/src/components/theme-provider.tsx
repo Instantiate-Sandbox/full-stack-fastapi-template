@@ -26,6 +26,19 @@ const initialState: ThemeProviderState = {
   setTheme: () => null,
 }
 
+// Keep in sync with the inline no-flash script in index.html.
+export function readStoredTheme(storageKey: string, fallback: Theme): Theme {
+  try {
+    const value = localStorage.getItem(storageKey)
+    if (value === "light" || value === "dark" || value === "system") {
+      return value
+    }
+  } catch {
+    // storage unavailable (e.g. privacy mode)
+  }
+  return fallback
+}
+
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
 export function ThemeProvider({
@@ -34,8 +47,8 @@ export function ThemeProvider({
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  const [theme, setTheme] = useState<Theme>(() =>
+    readStoredTheme(storageKey, defaultTheme),
   )
 
   const getResolvedTheme = useCallback((theme: Theme): "dark" | "light" => {
@@ -93,7 +106,11 @@ export function ThemeProvider({
     theme,
     resolvedTheme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
+      try {
+        localStorage.setItem(storageKey, theme)
+      } catch {
+        // storage unavailable; theme still applies for this session
+      }
       setTheme(theme)
     },
   }

@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Keep in sync with resolution logic in src/components/theme-provider.tsx -->
+    <script>
+      (() => {
+        var root = document.documentElement;
+        var t = null;
+        try {
+          t = localStorage.getItem("vite-ui-theme");
+        } catch (_e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        root.classList.remove("light", "dark");
+        root.classList.add(t);
+      })();
+    </script>
     <title>Full Stack FastAPI Project</title>
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png" />
   </head>

@@ -191,7 +191,10 @@ test("AC9 no hardcoded palette classes", () => {
       if (e.isDirectory()) {
         if (full.includes(path.join("components", "ui"))) continue
         walk(full)
-      } else if (/\.(tsx?|css)$/.test(e.name) && re.test(fs.readFileSync(full, "utf8"))) {
+      } else if (
+        /\.(tsx?|css)$/.test(e.name) &&
+        re.test(fs.readFileSync(full, "utf8"))
+      ) {
         hits.push(path.relative(root, full))
       }
     }
