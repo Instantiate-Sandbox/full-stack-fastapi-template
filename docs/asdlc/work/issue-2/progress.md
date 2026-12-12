@@ -44,3 +44,8 @@ Phase: implement complete. Next: verify (also check compose/Traefik routing of /
 
 ## Resume here
 Phase: verify complete. Next: review (open PR). qa.md READY-line deletion left untouched.
+
+- [x] review: PR #7 opened for issue 2 (small diff; verify evidence in verify.md).
+
+## Resume here
+Phase: review complete. Next: release. qa.md READY-line deletion left untouched.
